@@ -1,5 +1,19 @@
+# Maven
 target/
+
+# VS Code
 .vscode/
-.idea/
-*.class
+
+# Logs
 *.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# IntelliJ
+.idea/
+*.iml
