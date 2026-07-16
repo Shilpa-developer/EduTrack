@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Manage Marks</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="content">
+
+<a href="faculty.html" style="align-self: flex-start; margin-bottom: 20px;">
+<button><i class="fa-solid fa-arrow-left"></i> Back</button>
+</a>
+
+<h1><i class="fa-solid fa-star"></i> Manage Marks</h1>
+
+<div id="addForm">
+<input id="studentId" placeholder="Student ID">
+<input id="subject" placeholder="Subject">
+<input id="internal1" placeholder="Internal 1">
+<input id="internal2" placeholder="Internal 2">
+<input id="semester" placeholder="Semester">
+
+<button onclick="saveMark()"><i class="fa-solid fa-floppy-disk"></i> Save Marks</button>
+</div>
+
+<h2>Marks List</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Student ID</th>
+<th>Subject</th>
+<th>IAT 1</th>
+<th>IAT 2</th>
+<th>Semester</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+    <tbody id="markTable"></tbody>
+    
+
+</table>
+
+
+</div>
+<script src="js/marks.js"></script>
+
+</body>
+</html>

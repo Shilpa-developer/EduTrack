@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Student Dashboard</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="content">
+
+
+<h1 id="welcome"></h1>
+
+<div class="action-buttons" style="display: flex; flex-wrap: wrap; margin-bottom: 32px;">
+
+<a href="studentAttendance.html">
+<button><i class="fa-solid fa-clipboard-user"></i> Attendance</button></a>
+
+<a href="studentMarks.html">
+<button><i class="fa-solid fa-star"></i> Marks</button></a>
+
+<a href="studentExam.html">
+<button><i class="fa-solid fa-file-pen"></i> Exams</button>
+</a>
+
+<a href="profile.html">
+<button><i class="fa-solid fa-user"></i> Profile</button>
+</a>
+
+<a href="login.html">
+<button><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+</a>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h2><i class="fa-solid fa-clipboard-user"></i> Attendance</h2>
+
+<p id="attendanceCard"></p>
+
+</div>
+
+<div class="card">
+
+<h2><i class="fa-solid fa-graduation-cap"></i> CGPA</h2>
+
+<p>8.72</p>
+
+</div>
+
+<div class="card">
+    
+
+<h2><i class="fa-solid fa-calendar-check"></i> Upcoming Exams</h2>
+
+<p id="examCount"></p>
+
+</div>
+
+</div>
+
+<h2>Upcoming Exams</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Subject</th>
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody id="marksTable">
+
+</tbody>
+
+</table>
+
+</div>
+<script>
+
+const name = localStorage.getItem("studentName") || "Student";
+const hour = new Date().getHours();
+let greeting = "Good Evening, ";
+if (hour < 12) greeting = "Good Morning, ";
+else if (hour < 18) greeting = "Good Afternoon, ";
+
+document.getElementById("welcome").innerHTML =
+greeting +
+name.charAt(0).toUpperCase() +
+name.slice(1) +
+" 👋";
+
+</script>
+
+<script>
+function animateValue(obj, start, end, duration, suffix = "") {
+    if(!obj) return;
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = Math.floor(progress * (end - start) + start) + suffix;
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        } else {
+            obj.innerHTML = end + suffix;
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+fetch("http://localhost:8080/exams")
+.then(res=>res.json())
+.then(data=>{
+    animateValue(document.getElementById("examCount"), 0, data.length, 1000);
+});
+
+fetch("http://localhost:8080/exams")
+.then(res=>res.json())
+.then(data=>{
+    const table=document.getElementById("marksTable");
+    table.innerHTML="";
+    if (data.length === 0) {
+        table.innerHTML = `<tr><td colspan="2" class="empty-state"><i class="fa-solid fa-folder-open"></i> No upcoming exams</td></tr>`;
+        return;
+    }
+    data.forEach(exam=>{
+        table.innerHTML+=`
+        <tr>
+        <td>${exam.subject}</td>
+        <td>${exam.examDate}</td>
+        </tr>
+        `;
+    });
+});
+
+</script>
+
+<script>
+
+const id=localStorage.getItem("studentId");
+
+fetch("http://localhost:8080/attendance/student/"+id)
+.then(res=>res.json())
+.then(data=>{
+
+if(data.length>0){
+    animateValue(document.getElementById("attendanceCard"), 0, data[0].attendancePercentage, 1000, "%");
+} else {
+    document.getElementById("attendanceCard").innerText = "N/A";
+}
+
+});
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1 @@
+console.log("EduTrack Loaded Successfully");

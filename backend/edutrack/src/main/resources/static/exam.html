@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Exam Schedule</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="content">
+
+<h1><i class="fa-solid fa-file-pen"></i> Exam Schedule</h1>
+
+<div id="addForm">
+<input id="subject" placeholder="Subject">
+
+<input id="examDate" type="date">
+
+<input id="examTime" type="time">
+
+<input id="room" placeholder="Room">
+
+<button onclick="saveExam()">
+<i class="fa-solid fa-floppy-disk"></i> Save Exam
+</button>
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Subject</th>
+<th>Date</th>
+<th>Time</th>
+<th>Room</th>
+
+</tr>
+
+</thead>
+
+<tbody id="examTable">
+
+</tbody>
+
+</table>
+
+</div>
+<script src="js/exam.js"></script>
+
+</body>
+</html>
